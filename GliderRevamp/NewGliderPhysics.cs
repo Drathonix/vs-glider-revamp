@@ -70,7 +70,7 @@ public class NewGliderPhysics: IPhysicsSystem
         Vec3d lift = pos.Motion;
         lift = new Vec3d(lift.X * lift.X, lift.Y * lift.Y, lift.Z * lift.Z) / 2;
         Vec3d perpendicular = orientation.Cross(UP).Normalize();
-        Console.WriteLine($"({airDensity},{surfaceArea}):\nM: {pos.Motion}\nO: {orientation}\nL: {lift} + \nP: {perpendicular}");
+        Console.WriteLine($"M: {pos.Motion}\nO: {orientation}\nL: {lift} \nP: {perpendicular}");
         return perpendicular * airDensity * surfaceArea * lift.Length(); 
     }
 
