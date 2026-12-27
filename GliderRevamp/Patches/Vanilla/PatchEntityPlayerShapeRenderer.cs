@@ -16,7 +16,8 @@ public class PatchEntityPlayerShapeRenderer
     [HarmonyTranspiler]
     public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
     {
-        var targetMethod = typeof(Mat4f).GetMethod("RotateZ");
+        //float[] output, float[] a, float rad
+        var targetMethod = AccessTools.Method(typeof(Mat4f), "RotateZ", [typeof(float).MakeArrayType(), typeof(float).MakeArrayType(), typeof(float)]);
         var replMethod = typeof(PatchEntityPlayerShapeRenderer).GetMethod("SpecRotateZ");
 
         var code = new List<CodeInstruction>(instructions);
